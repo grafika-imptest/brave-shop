@@ -1,9 +1,11 @@
 // Funkční test makety (Edge přes playwright-core):  node tools/test.mjs
 import {createRequire} from 'node:module';
-const require=createRequire('C:/Users/Omen/Documents/claude/braveshop-redesign/package.json');
-const {chromium}=require('playwright-core');
+// playwright-core: z node_modules projektu (npm install), jinak z lokální instalace autora
+const require=createRequire(new URL('../package.json',import.meta.url));
+let pwRequire=require;try{require.resolve('playwright-core')}catch{pwRequire=createRequire('C:/Users/Omen/Documents/claude/braveshop-redesign/package.json')}
+const {chromium}=pwRequire('playwright-core');
 const B=process.env.B||'http://127.0.0.1:5360/';
-const browser=await chromium.launch({channel:'msedge',headless:true});
+const browser=await chromium.launch({channel:process.env.PW_CHANNEL||'msedge',headless:true});
 const results=[],errors=new Set();
 async function page(style='interior',mobile=false){const c=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});const p=await c.newPage();p.on('pageerror',e=>errors.add(e.message));p.on('console',m=>{if(m.type()==='error')errors.add(m.text())});await p.addInitScript(()=>localStorage.setItem('brave-consent','{}'));await p.goto(`${B}?style=${style}#home`,{waitUntil:'networkidle'});return p}
 async function t(name,fn){let p;try{p=await fn();results.push(['OK  ',name,p||''])}catch(e){results.push(['FAIL',name,String(e.message).split('\n')[0].slice(0,200)])}}

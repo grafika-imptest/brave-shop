@@ -1,5 +1,7 @@
 # Brave Shop — redesign šablony (v2)
 
+> **Pro kodéra:** [docs/PRO-KODERA.md](docs/PRO-KODERA.md)
+
 Interaktivní statická maketa e-shopu Brave Shop ve třech stylech: **Interiér**, **Sport** a **Výživa** (`?style=interior|sport|nutrition`, přepínač vlevo dole). Funkčně vychází z původního dema https://demo.braveshop.cz/, vizuálně z prostorového pojetí https://wonder-theme-interior.myshopify.com/. Kompozice, texty i implementace jsou vlastní.
 
 ## Spuštění
@@ -7,7 +9,7 @@ Interaktivní statická maketa e-shopu Brave Shop ve třech stylech: **Interiér
 ```bash
 npm run dev      # http://127.0.0.1:5360
 npm run check    # kontrola syntaxe
-npm test         # funkční test v Edge (playwright-core z ../braveshop-redesign)
+npm install && npm test   # funkční test v Edge (playwright-core)
 ```
 
 Web je složka `dist/` bez sestavení. Veřejně: GitHub Pages z větve `gh-pages` (= obsah `dist/`).
