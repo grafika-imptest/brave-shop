@@ -721,3 +721,6 @@ dialog.zoom-dialog img{max-height:80svh;object-fit:contain;border-radius:10px;as
  .runway-link{position:relative;inset:auto;display:inline-flex;margin-top:28px}
 }
 @media print{header,footer,.announcement,.chat-launch,.product-actions,.buy-line,.cookie-banner,.preset-switcher,.pd-mobile-buy,.scroll-scene,#cursor{display:none!important}.pd-layout{grid-template-columns:1fr 1fr}.pd-shot.pd-main{height:420px}.fx,[data-split] .w>span{opacity:1;transform:none}}
+
+/* hero: obsah a kartička vždy nad linkou spodní lišty (96px + výška lišty + mezera) */
+@media (min-width:761px){.hero-content,.hero-label{bottom:max(clamp(150px,19vh,200px),190px)}}
