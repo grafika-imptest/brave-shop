@@ -28,12 +28,13 @@ const I={
  star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/>',
  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/>'
 };
+const tile=o=>o.logo?`<span class="co-opt-ic co-logo"><img src="./assets/carriers/${o.logo}.svg" alt="${o.logo==='ppl'?'PPL':'Zásilkovna'}" width="64" height="24"></span>`:`<span class="co-opt-ic">${ic(o.i)}</span>`;
 const ic=n=>`<svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
 const STEPS=[['Košík','bag'],['Doprava a platba','truck'],['Dodací údaje','user'],['Shrnutí','list']];
 const SHIP=[
  {id:'pickup',t:'Osobní odběr v showroomu',n:'Brno, Gajdošova 26 · Po–Pá 9–18',p:0,i:'store',c:'CZ'},
- {id:'zasilkovna',t:'Zásilkovna — výdejní místo',n:'Doručení Po–Pá, do 48 h',p:89,i:'box',c:'CZ SK'},
- {id:'ppl',t:'PPL — domů kurýrem',n:'Po–Pá 8–18 h, SMS upozornění',p:149,i:'truck',c:'CZ SK'},
+ {id:'zasilkovna',t:'Zásilkovna — výdejní místo',n:'Doručení Po–Pá, do 48 h',p:89,i:'box',logo:'zasilkovna',c:'CZ SK'},
+ {id:'ppl',t:'PPL — domů kurýrem',n:'Po–Pá 8–18 h, SMS upozornění',p:149,i:'truck',logo:'ppl',c:'CZ SK'},
  {id:'express',t:'Expresní doručení do 24 h',n:'V pracovní dny, Praha a Brno',p:290,i:'bolt',c:'CZ',noFree:true}];
 const PAY=[
  {id:'card',t:'Platba kartou online',n:'Visa, Mastercard, Apple Pay, Google Pay',p:0,i:'card'},
@@ -86,8 +87,8 @@ function stepCart(){const n=qtyOf();return `<div class="co-head"><h1>Nákupní k
  <div class="co-nav"><a class="co-back" href="#catalog/all">${ic('back')}Pokračovat v nákupu</a><button type="button" class="btn dark co-cta" data-co-go="2">${ic('truck')}Pokračovat na dopravu a platbu${ic('arrow')}</button></div>`;}
 
 /* ---------- krok 2: doprava a platba ---------- */
-function opt(name,o,cur,total,isShip){const pr=isShip?shipCost(o,total):o.p;return `<label class="co-opt ${cur===o.id?'is-on':''}"><input type="radio" name="${name}" value="${o.id}" ${cur===o.id?'checked':''} required><span class="co-opt-ic">${ic(o.i)}</span><span class="co-opt-tx"><b>${o.t}</b><small>${o.n}</small></span><span class="co-opt-pr ${pr?'':'free'}">${price(pr)}</span></label>`;}
-function chosen(o,pr,key){return `<div class="co-chosen"><span class="co-opt-ic">${ic(o.i)}</span><span class="co-opt-tx"><b>${o.t}</b><small>${o.n}</small></span><span class="co-opt-pr ${pr?'':'free'}">${price(pr)}</span><button type="button" class="co-change" data-co-change="${key}">změnit</button></div>`;}
+function opt(name,o,cur,total,isShip){const pr=isShip?shipCost(o,total):o.p;return `<label class="co-opt ${cur===o.id?'is-on':''}"><input type="radio" name="${name}" value="${o.id}" ${cur===o.id?'checked':''} required>${tile(o)}<span class="co-opt-tx"><b>${o.t}</b><small>${o.n}</small></span><span class="co-opt-pr ${pr?'':'free'}">${price(pr)}</span></label>`;}
+function chosen(o,pr,key){return `<div class="co-chosen">${tile(o)}<span class="co-opt-tx"><b>${o.t}</b><small>${o.n}</small></span><span class="co-opt-pr ${pr?'':'free'}">${price(pr)}</span><button type="button" class="co-change" data-co-change="${key}">změnit</button></div>`;}
 function stepShip(){const t=totals(),c=D().country||'CZ',s=t.s&&shipList().some(x=>x.id===t.s.id)?t.s:null,openS=!s||D()._editShip,p=s&&t.p&&payList(s.id).some(x=>x.id===t.p.id)?t.p:null,openP=!p||D()._editPay;
  return `<div class="co-head"><h1>Doprava a platba</h1></div><form class="co-form" data-form="co-ship">
  <section class="co-box"><h2>${ic('globe')}Země doručení</h2><div class="co-seg" role="radiogroup" aria-label="Země doručení">${COUNTRIES.map(([k,n])=>`<label><input type="radio" name="country" value="${k}" ${c===k?'checked':''}><span>${n}</span></label>`).join('')}</div></section>
