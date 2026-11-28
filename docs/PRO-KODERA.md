@@ -24,8 +24,8 @@ Web je jedna stránka (`dist/index.html`) s hashovým routerem. Všechny adresy 
 | Úvod | `#home` | hero slider přes celou obrazovku, bento mozaika kategorií, karusely produktů s taby (Novinka / Akce / Bestseller / Výprodej), kolekce, „nakupte celý pokoj“ s hotspoty, manifest, pás značek, blog, výhody |
 | Katalog | `#catalog/<kategorie>` | podkategorie, filtry (cena, materiál, barva, sklad…), řazení, mřížka / seznam, načíst další, počet na stránku |
 | Detail produktu | `#product/<id>` | galerie se zoomem, varianty (barva, provedení, záruka), cena, sklad, specifikace, výrobce, poradna, související produkty, mobilní nákupní lišta |
-| Košík | boční panel | počty s limitem skladu, doprava zdarma, slevové kódy |
-| Pokladna | `#checkout` | 3 kroky: doprava a platba → údaje (firma, jiná adresa) → souhrn; kódy `BRAVE5`, `JARO2026` |
+| Košík (boční panel) | ikona košíku | rychlý přehled, doprava zdarma, „Přejít do košíku“ |
+| Objednávka | `#checkout` | 4 kroky podle demo.braveshop.cz s ikonami: **1 Košík** (počty, odebrání, slevový kód BRAVE5 / JARO2026) → **2 Doprava a platba** (země ČR/SK, osobní odběr / Zásilkovna 89 Kč / PPL 149 Kč / expres 290 Kč, platby podle dopravy) → **3 Dodací údaje** (nabídka účtu, kontakt, fakturační adresa, firma, jiná doručovací adresa) → **4 Shrnutí** (kontrola s odkazy „upravit“, souhlas, odeslání) → poděkování. Vpravo vždy souhrn na světle šedém podkladu. |
 | Účet | `#account` | přihlášení / registrace, objednávky, věrnostní body |
 | Oblíbené / Porovnání | `#wishlist`, `#compare` | uložené produkty, porovnání až 4 produktů |
 | Blog | `#page/blog`, `#article/<id>` | články |
@@ -54,7 +54,7 @@ npm test        # funkční testy v Edge (17 scénářů, všechny styly)
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní, server nepotřebuje přepisovací pravidla).
-- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=7`).
+- **Cache-busting:** po změně CSS/JS zvýšit `?v=N` u odkazů v `dist/index.html` (teď `v=11`).
 - Nasazení náhledu na GitHub Pages: `git subtree split --prefix dist -b gh-pages && git push -f origin gh-pages`.
 
 ---
@@ -68,6 +68,7 @@ dist/app.js                    jádro: router, render, košík, pokladna, filtry
                                oblíbené, porovnání, CZK/EUR, chat, cookies, obsahové stránky
 dist/experience.js             šablony v2: hero slider, bento, karusely, detail produktu,
                                mega menu s náhledy, přepínač stylů, přechody
+dist/checkout.js               proces objednávky ve 4 krocích (přepisuje checkout() z app.js; data SHIP, PAY)
 dist/motion.js                 Lenis, reveal animace, kontextový kurzor, magnetická tlačítka
 dist/styles.css                všechny styly (styly se přepínají přes body[data-style=…])
 dist/assets/m/                 fotky produktů a scén (name.webp 1600 px + name-s.webp 720 px)
@@ -77,7 +78,7 @@ tools/                         testy, screenshoty, příprava fotek a log (nejso
 raw/                           originály fotek – NENÍ v repozitáři
 ```
 
-Funkce v `app.js` jsou globální a `experience.js` je přepisuje (`home`, `card`, `productPage`…). Pořadí skriptů: presets → app → experience → motion.
+Funkce v `app.js` jsou globální a `experience.js` je přepisuje (`home`, `card`, `productPage`…). Pořadí skriptů: presets → app → experience → checkout → motion.
 
 ---
 
